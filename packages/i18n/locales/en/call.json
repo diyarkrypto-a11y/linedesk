@@ -114,6 +114,7 @@
   "event.lookedUp": "Looked up {what}",
   "event.lookupFailed": "Could not look up {what}",
   "event.messageTaken": "Took a message",
+  "event.orderPlaced": "Order #{number} sent to the kitchen",
   "event.outboundNotAnswered": "Outbound call not answered: {reason}",
   "event.rescheduleFailed": "Could not move an appointment",
   "event.rescheduled": "Rescheduled · {when} · {calendar}",

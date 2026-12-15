@@ -38,6 +38,7 @@ import {
   VOICE_PIPELINES,
   type VoiceFailure,
   type VoicePipeline,
+  type CallMenu,
   type ShopifyCallSetup,
   type TextChoice,
 } from '@linedesk/actions'
@@ -114,6 +115,8 @@ export interface CallSession {
   lookups: WebhookLookup[]
   /** The business's Shopify store: the changes the assistant may make and their checks; null: no store connected. */
   shopify?: ShopifyCallSetup | null
+  /** The restaurant menu the assistant takes orders from (order tools); null or missing: no menu, no order tools. */
+  menu?: CallMenu | null
   /** The texts the assistant may send the caller (send_text, LIN-941); none or missing: no such tool. */
   texts?: TextChoice[]
   /** The business the texts come from (the workspace's name), named before a text is sent; null: no texts. */
@@ -202,6 +205,8 @@ type StartData = Pick<CallSession, 'callId' | 'workspaceId' | 'assistant' | 'con
   lookups?: WebhookLookup[]
   /** The business's Shopify store; missing from an older API. */
   shopify?: ShopifyCallSetup | null
+  /** The restaurant menu; missing from an older API. */
+  menu?: CallMenu | null
   /** The texts the assistant may send the caller; missing from an older API: none. */
   texts?: TextChoice[]
   /** The business the texts come from; missing from an older API. */
@@ -542,6 +547,7 @@ export async function startCall(api: ApiClient, origin: CallOrigin): Promise<Cal
     keepRecording: started.keepRecording !== false,
     lookups: started.lookups ?? [],
     shopify: started.shopify ?? null,
+    menu: started.menu ?? null,
     texts: started.texts ?? [],
     business: started.business ?? null,
     country: started.workspaceCountry ?? 'US',

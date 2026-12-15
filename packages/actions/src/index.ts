@@ -31,6 +31,7 @@ import * as numberBuy from './number-buy.ts'
 import * as numberRequests from './number-requests.ts'
 import * as oauth from './oauth.ts'
 import * as onboarding from './onboarding.ts'
+import * as orders from './orders.ts'
 import * as outbound from './outbound.ts'
 import * as partner from './partner.ts'
 import * as partnerBrand from './partner-brand.ts'
@@ -110,6 +111,7 @@ export * from './number-requests.ts'
 export * from './oauth.ts'
 export * from './onboarding.ts'
 export * from './openapi.ts'
+export * from './orders.ts'
 export * from './outbound.ts'
 export * from './outbound-retry.ts'
 export * from './partner.ts'
@@ -530,6 +532,12 @@ const all = [
   business.businessImport,
   texts.workspaceSetTexts,
   texts.messageSendText,
+  orders.menuCreateItem,
+  orders.menuUpdateItem,
+  orders.menuDeleteItem,
+  orders.orderCheck,
+  orders.orderPlace,
+  orders.orderSetStatus,
 ] as ActionDef[]
 
 /** The registry: every action by name. */

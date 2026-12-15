@@ -4,8 +4,8 @@
 import { createStore, electricAdapter, pollAdapter, type Rejection, SYNC_VERSION, type Store } from '@linedesk/sync'
 import { takeRefreshOnReturn } from './refreshOnReturn.ts'
 
-/** Tables followed live: what changes while calls come in. Four long-polls leave room for writes over HTTP/1.1. */
-const LIVE_TABLES = ['calls', 'transcript_segments', 'contacts', 'bookings'] as const
+/** Tables followed live: what changes while calls come in (orders: the kitchen display). Five long-polls leave one connection for writes over HTTP/1.1. */
+const LIVE_TABLES = ['calls', 'transcript_segments', 'contacts', 'bookings', 'orders'] as const
 /**
  * What the inbox shows at once (the list, names, assignees, the go-live checklist). The rest, above all
  * the transcripts, loads right after them, so a new device sees its inbox before every transcript is in.

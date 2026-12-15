@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { AdminNotice } from '../admin/AdminMode.tsx'
 import { Contacts } from '../contacts/Contacts.tsx'
 import { Insights } from '../insights/Insights.tsx'
+import { Kitchen } from '../kitchen/Kitchen.tsx'
 import { Outbound } from '../outbound/Outbound.tsx'
 import { Integrations } from '../integrations/Integrations.tsx'
 import { PartnerSettings } from '../partner/PartnerArea.tsx'
@@ -85,6 +86,14 @@ export const pages = {
       return i18n().t('shell.page.insights')
     },
     render: p => <Insights canEdit={p.canEditSettings} toast={p.toast} />,
+  },
+  // Restaurant orders by phone: the orders board (#kitchen) and the menu the assistant takes orders from (#kitchen/menu).
+  kitchen: {
+    get title() {
+      return i18n().t('shell.page.kitchen')
+    },
+    sections: true,
+    render: p => <Kitchen canEdit={p.canEditSettings} toast={p.toast} />,
   },
   // Every setting starts here: three groups, the assistants, the workspace and you (G S).
   settings: {

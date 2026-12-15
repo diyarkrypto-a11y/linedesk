@@ -10,6 +10,7 @@
     "dev": "tsx watch --env-file=../../.env src/server.ts",
     "start": "tsx --env-file=../../.env src/server.ts",
     "seed": "tsx --env-file=../../.env src/seed.ts",
+    "seed:menu": "tsx --env-file=../../.env src/seed-menu.ts",
     "user:create": "tsx --env-file=../../.env src/user-create.ts",
     "user:passkeys": "tsx --env-file=../../.env src/user-passkeys.ts",
     "setup:code": "node --env-file-if-exists=../../.env src/setup-code.ts",
