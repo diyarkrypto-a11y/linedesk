@@ -34,6 +34,9 @@ import {
   PAID_LEVELS,
   USAGE_LEVELS,
   type ActionItem,
+  type MenuChoice,
+  type MenuPrice,
+  type OrderLine,
   type MailAnalysisError,
   type MailAnalysisProgress,
   type MailTopic,
@@ -2124,6 +2127,70 @@ export const golive_checklist_steps = pgTable(
   ],
 )
 
+// Restaurant orders by phone: the menu an assistant takes orders from, and the orders it took (kitchen display).
+export const menu_items = pgTable(
+  'menu_items',
+  {
+    id: id(),
+    workspace_id: workspaceId(),
+    assistant_id: text('assistant_id')
+      .notNull()
+      .references(() => assistants.id, { onDelete: 'cascade' }),
+    /** A heading on the menu ("Manti", "Drinks"); empty: none. */
+    category: text('category').notNull().default(''),
+    name: text('name').notNull(),
+    /** What is in it, as the menu says: the assistant reads it to callers who ask. */
+    description: text('description').notNull().default(''),
+    /** The price in cents when the dish has no sizes. */
+    price_cents: integer('price_cents').notNull().default(0),
+    /** Sizes, each with its own full price ("Small" 890): the caller picks one. Empty: one size at price_cents. */
+    sizes: jsonb('sizes').$type<MenuPrice[]>().notNull().default([]),
+    /** Choices without extra cost the caller makes ("Filling": beef or potato). */
+    choices: jsonb('choices').$type<MenuChoice[]>().notNull().default([]),
+    /** Extras the caller may add, each with its price ("Extra cheese" 120). */
+    extras: jsonb('extras').$type<MenuPrice[]>().notNull().default([]),
+    /** Allergens as the business lists them; empty: not known (the assistant says so). */
+    allergens: text('allergens').notNull().default(''),
+    /** Off: sold out or not offered now; the assistant does not offer it. */
+    available: boolean('available').notNull().default(true),
+    position: integer('position').notNull().default(0),
+    created_at: createdAt(),
+    version: version(),
+  },
+  t => [index('menu_items_ws').on(t.workspace_id), index('menu_items_assistant').on(t.assistant_id, t.position)],
+)
+
+export const orders = pgTable(
+  'orders',
+  {
+    id: id(),
+    workspace_id: workspaceId(),
+    assistant_id: text('assistant_id').references(() => assistants.id, { onDelete: 'set null' }),
+    call_id: text('call_id').references(() => calls.id, { onDelete: 'set null' }),
+    /** The order's number for the kitchen and the caller: counts up per workspace and day (from 1). */
+    number: integer('number').notNull(),
+    status: text('status', { enum: ['new', 'preparing', 'ready', 'done', 'canceled'] })
+      .notNull()
+      .default('new'),
+    fulfillment: text('fulfillment', { enum: ['pickup', 'delivery'] }).notNull(),
+    customer_name: text('customer_name').notNull().default(''),
+    customer_phone: text('customer_phone'),
+    /** Delivery address as the caller gave it; null for pickup. */
+    address: text('address'),
+    /** How the caller pays ("cash", "card"), as said; null: not asked. */
+    payment: text('payment'),
+    /** The dishes with the prices the server worked out from the menu. */
+    items: jsonb('items').$type<OrderLine[]>().notNull().default([]),
+    allergies: text('allergies').notNull().default(''),
+    note: text('note').notNull().default(''),
+    total_cents: integer('total_cents').notNull(),
+    created_at: createdAt(),
+    updated_at: ts('updated_at').notNull().defaultNow(),
+    version: version(),
+  },
+  t => [index('orders_ws').on(t.workspace_id, t.created_at), index('orders_call').on(t.call_id)],
+)
+
 /** Tables that read sync delivers to clients, filtered by workspace_id. */
 export const syncedTables = {
   calls,
@@ -2142,6 +2209,8 @@ export const syncedTables = {
   knowledge_questions,
   mail_connections,
   text_messages,
+  menu_items,
+  orders,
 } as const
 
 /**

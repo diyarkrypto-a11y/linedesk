@@ -152,6 +152,7 @@ import {
 } from './recording.ts'
 import { GREETING_STEP, type SetupTimer, setupTimer, watchAgentAudio } from './setup-timing.ts'
 import { shopifyContext, shopifyInstructions } from './shopify-tools.ts'
+import { orderInstructions } from './order-tools.ts'
 import { todayIn } from './spoken-day.ts'
 import { notReachedReason } from './summary.ts'
 import { watchTakeOver } from './take-over.ts'
@@ -812,6 +813,7 @@ async function converse(
           ),
       spokenLanguageRule(callAssistant, spokenNow()),
       shopifyInstructions(call.shopify ?? null, store.context),
+      orderInstructions(call.menu),
       guide.block(),
       notes?.current(),
     ]

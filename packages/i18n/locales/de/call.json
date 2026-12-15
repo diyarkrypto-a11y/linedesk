@@ -114,6 +114,7 @@
   "event.lookedUp": "{what} nachgeschlagen",
   "event.lookupFailed": "{what} konnte nicht nachgeschlagen werden",
   "event.messageTaken": "Nachricht aufgenommen",
+  "event.orderPlaced": "Bestellung #{number} an die Küche geschickt",
   "event.outboundNotAnswered": "Ausgehender Anruf nicht angenommen: {reason}",
   "event.rescheduleFailed": "Termin konnte nicht verschoben werden",
   "event.rescheduled": "Verschoben · {when} · {calendar}",

@@ -9,6 +9,7 @@ import {
 } from './outbound-call.ts'
 import { callGuideHandlers, callGuidePreparers } from './call-guide.ts'
 import { textHandlers, textPreparers, textsEnabled, textsForCall } from './texts.ts'
+import { menuForCall, orderHandlers } from './orders.ts'
 import { afterOutboundCallEnded, cancelRetry, linkRetryCall } from './outbound-retry.ts'
 import {
   type CallQuality,
@@ -692,6 +693,8 @@ async function openCall(
   const lookups = blocked ? [] : await duringCallLookups(tx, assistant?.id)
   // The business's Shopify store: the changes the assistant may offer and the checks they need (shopify-calls.ts).
   const shopify = blocked ? null : await shopifyCallSetup(tx, workspace_id)
+  // The restaurant menu the assistant takes orders from (orders.ts); null: no menu, no order tools.
+  const menu = blocked ? null : await menuForCall(tx, workspace_id, assistant?.id)
   // The texts the assistant may send the caller (texts.ts): only an incoming phone call from a US or Canadian number,
   // to a number of the workspace registered for SMS (the text goes out from it).
   const texts =
@@ -719,6 +722,7 @@ async function openCall(
       timeZone,
       lookups,
       shopify,
+      menu,
       texts,
       // The business the texts come from (the assistant names it before it texts); null: no texts.
       business: texts.length ? (workspace?.name ?? null) : null,
@@ -1365,6 +1369,7 @@ const handlers: Record<string, Handler> = {
 
   ...adminHandlers,
   ...textHandlers,
+  ...orderHandlers,
   ...providerHealthHandlers,
   ...assistantHandlers,
   ...assistantVersionHandlers,

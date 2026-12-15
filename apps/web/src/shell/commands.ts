@@ -370,6 +370,13 @@ export function commandGroups(c: CommandContext): CommandGroup<Command>[] {
           run: () => c.goPage('contacts'),
         },
         {
+          label: t('shell.command.goToKitchen'),
+          keywords: 'orders restaurant menu food kitchen display tickets',
+          icon: 'tasks',
+          shortcut: ['G', 'K'],
+          run: () => c.goPage('kitchen'),
+        },
+        {
           label: t('shell.command.goToInsights'),
           keywords: 'analytics stats reports numbers',
           icon: 'chart',

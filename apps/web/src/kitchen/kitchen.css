@@ -1,0 +1,191 @@
+/* Kitchen: the orders board (raised tickets in three columns), and the menu editor. */
+.kitchen {
+  padding: 16px var(--gutter) 40px;
+  display: grid;
+  gap: 16px;
+}
+.kitchen-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.kitchen-tab {
+  padding: 8px 12px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 500;
+}
+.kitchen-tab.is-current {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.kitchen-tab:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.kitchen-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .kitchen-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.kitchen-col {
+  display: grid;
+  gap: 12px;
+}
+.kitchen-col h2 {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.kitchen-count {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.kitchen-empty {
+  color: var(--ink-muted);
+  margin: 0;
+  font-size: 13px;
+}
+.kitchen-ticket {
+  background: var(--surface-raised, var(--surface));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+/* Green only for what is live: a ticket that just came in. */
+.kitchen-ticket.is-new {
+  box-shadow:
+    var(--shadow-1),
+    inset 3px 0 0 var(--signal);
+}
+.kitchen-ticket-body {
+  display: grid;
+  gap: 8px;
+}
+.kitchen-ticket-body header,
+.kitchen-ticket-body footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.kitchen-ticket-body footer {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.kitchen-ticket-body footer strong {
+  color: var(--ink);
+  margin-inline-start: auto;
+}
+.kitchen-number {
+  font-size: 20px;
+}
+.kitchen-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.kitchen-lines li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+}
+.kitchen-qty {
+  font-weight: 600;
+}
+.kitchen-extras,
+.kitchen-note {
+  color: var(--ink-muted);
+}
+.kitchen-allergy {
+  margin: 0;
+  font-weight: 600;
+  color: var(--danger);
+}
+.kitchen-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kitchen-menu {
+  display: grid;
+  gap: 16px;
+  max-width: var(--w-page);
+}
+.kitchen-menu-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.kitchen-menu-head p {
+  margin: 0;
+  flex: 1 1 280px;
+  color: var(--ink-muted);
+}
+.kitchen-menu-group h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.kitchen-menu-item {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.kitchen-menu-item.is-off {
+  opacity: 0.6;
+}
+.kitchen-menu-item p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.kitchen-menu-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+}
+.kitchen-form {
+  display: grid;
+  gap: 12px;
+}
+.kitchen-print {
+  display: none;
+}
+/* A ticket on an 80 mm receipt printer: only the ticket, black on white. */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .kitchen-print,
+  .kitchen-print * {
+    visibility: visible;
+    color: #000 !important;
+  }
+  .kitchen-print {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 72mm;
+    font-size: 12pt;
+  }
+}

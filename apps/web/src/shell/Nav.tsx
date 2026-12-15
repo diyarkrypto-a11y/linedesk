@@ -143,6 +143,7 @@ export function Nav({ open, docked = false, collapsed = false, onToggleCollapsed
         <NavItem label={pages.outbound.title} icon="phone-out" current={route === 'outbound'} href="#outbound" onClick={go(() => on.onPage('outbound'))} />
       )}
       <NavItem tabbed label={pages.contacts.title} icon="contact" keys={['G', 'C']} current={route === 'contacts'} href="#contacts" onClick={go(() => on.onPage('contacts'))} />
+      <NavItem tabbed label={pages.kitchen.title} icon="tasks" keys={['G', 'K']} current={route === 'kitchen'} href="#kitchen" onClick={go(() => on.onPage('kitchen'))} />
       <NavItem tabbed label={pages.insights.title} icon="chart" keys={['G', 'N']} current={route === 'insights'} href="#insights" onClick={go(() => on.onPage('insights'))} />
       <NavItem label={pages.integrations.title} icon="plug" keys={['G', 'O']} current={route === 'integrations'} href="#integrations" onClick={go(() => on.onPage('integrations'))} />
       <hr className="nav-sep" />

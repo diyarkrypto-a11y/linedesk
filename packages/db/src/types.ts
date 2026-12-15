@@ -21,6 +21,8 @@ import type {
   call_events,
   integration_subscriptions,
   app_connections,
+  menu_items,
+  orders,
 } from './schema.ts'
 
 // Support mail analysis (LIN-642): mail_analyses.topics and .error; mail.analyze in @linedesk/actions.
@@ -262,6 +264,25 @@ export type CallEvent = typeof call_events.$inferSelect
 export type KnowledgeQuestion = typeof knowledge_questions.$inferSelect
 export type MailConnection = typeof mail_connections.$inferSelect
 export type TextMessage = typeof text_messages.$inferSelect
+export type MenuItem = typeof menu_items.$inferSelect
+export type Order = typeof orders.$inferSelect
+/** A size or an extra on the menu, with its price in cents. */
+export type MenuPrice = { name: string; price_cents: number }
+/** A choice without extra cost ("Filling") and its options ("Beef", "Potato"). */
+export type MenuChoice = { name: string; options: string[] }
+/** One line of an order as the kitchen sees it: what was picked and the prices the server worked out. */
+export type OrderLine = {
+  item_id: string
+  name: string
+  quantity: number
+  size: string | null
+  /** Each choice's name and the option picked ("Filling": "Beef"). */
+  choices: { name: string; option: string }[]
+  extras: MenuPrice[]
+  /** Price of one, with size and extras. */
+  unit_cents: number
+  note: string
+}
 /**
  * A text the assistant may send a caller (assistants.text_templates, LIN-941): `fixed` sends `body` with its {variables}
  * filled; `assistant` sends what the assistant writes from `instruction`.
@@ -287,6 +308,8 @@ export type Tables = {
   knowledge_questions: KnowledgeQuestion
   mail_connections: MailConnection
   text_messages: TextMessage
+  menu_items: MenuItem
+  orders: Order
 }
 export type TableName = keyof Tables
 /**
@@ -330,6 +353,8 @@ export const tableNames = [
   'knowledge_questions',
   'mail_connections',
   'text_messages',
+  'menu_items',
+  'orders',
 ] as const satisfies readonly TableName[]
 
 // Billing prices and rules: one module.
